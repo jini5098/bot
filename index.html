@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로봇뚝딱</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/",
+  "@dimforge/rapier3d-compat": "./vendor/rapier/rapier.mjs",
+  "three-mesh-bvh": "./vendor/csg/three-mesh-bvh.js",
+  "three-bvh-csg": "./vendor/csg/three-bvh-csg.js"
+} }
+</script>
+<script src="vendor/blockly/blockly_compressed.js"></script>
+<script src="vendor/blockly/blocks_compressed.js"></script>
+<script src="vendor/blockly/ko.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">로봇뚝딱</div>
+    <nav id="modes" role="tablist" aria-label="모드"></nav>
+    <div class="top-group" id="top-left"></div>
+    <div class="spacer"></div>
+    <div class="top-group" id="top-run"></div>
+    <div class="top-group" id="top-right"></div>
+  </header>
+  <aside id="left"></aside>
+  <main id="center">
+    <div id="viewport"></div>
+    <div id="viewport-ui"></div>
+    <div id="overlay" hidden></div>
+  </main>
+  <aside id="right"></aside>
+  <footer id="bottom">
+    <div id="bottom-panels"></div>
+    <div id="hint"></div>
+  </footer>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

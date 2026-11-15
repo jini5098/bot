@@ -1,0 +1,35 @@
+/* 작업장(workspace) 조각 */
+.workspace-bar{position:absolute;top:10px;display:flex;gap:5px;align-items:center;padding:5px 6px;background:var(--paper);border:2px solid var(--line);border-radius:11px 13px 10px 14px;box-shadow:var(--shadow)}
+.workspace-bar[hidden]{display:none}
+.workspace-tools{left:10px}
+.workspace-views{right:10px}
+.workspace-bar .btn{box-shadow:none}
+.workspace-sep{width:2px;align-self:stretch;background:var(--line);margin:2px 3px;border-radius:2px}
+.workspace-bar-label{font-size:12px;color:var(--sub);font-weight:700;padding:0 2px 0 4px}
+.workspace-boxsel{position:absolute;border:2px dashed #17408f;background:rgba(63,127,209,.12);border-radius:4px;pointer-events:none !important}
+.workspace-boxsel[hidden]{display:none}
+.workspace-vec{display:flex;align-items:center;gap:3px;margin:6px 0}
+.workspace-vec > label{flex:0 0 70px;color:var(--sub);font-size:13px}
+.workspace-vec input{flex:1;min-width:0;width:0;border:2px solid var(--line);border-radius:var(--radius-s);padding:4px 3px 4px 5px;background:#fff}
+.workspace-vec input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.workspace-axis{font-size:11px;font-weight:800;width:11px;text-align:center}
+.workspace-axis-x{color:#c9503a}.workspace-axis-y{color:#3f8f58}.workspace-axis-z{color:#3a6fc0}
+.workspace-mass{font-weight:700}
+.workspace-note{font-size:12px;margin:8px 0 2px}
+.workspace-actions{display:flex;flex-wrap:wrap;gap:6px}
+.workspace-list{padding-bottom:6px}
+.workspace-body-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;margin:10px 0 4px;padding:3px 8px;background:var(--paper-2);border-radius:8px 10px 7px 11px;cursor:pointer}
+.workspace-body-head:first-child{margin-top:0}
+.workspace-body-head .muted{font-weight:600;font-size:12px}
+.workspace-none{font-size:12px;padding:2px 8px}
+.workspace-row{display:flex;align-items:center;gap:7px;padding:4px 4px 4px 8px;border:2px solid transparent;border-radius:var(--radius-s);cursor:pointer}
+.workspace-row:hover{background:var(--paper-2)}
+.workspace-row.on{background:var(--accent-soft);border-color:var(--accent)}
+.workspace-row.off .workspace-row-name,.workspace-row.off .workspace-swatch{opacity:.4}
+.workspace-row-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.workspace-swatch{flex:0 0 14px;height:14px;border-radius:4px 5px 4px 6px;border:1.5px solid rgba(43,42,40,.35)}
+.workspace-tag{font-size:11px;font-weight:700;color:var(--sub);border:1.5px solid var(--line);border-radius:6px;padding:0 5px;background:var(--paper)}
+.workspace-eye{appearance:none;border:none;background:transparent;padding:2px 4px;border-radius:6px;cursor:pointer;color:var(--sub);display:flex;align-items:center}
+.workspace-eye:hover{background:var(--line);color:var(--ink)}
+.workspace-row.off .workspace-eye{color:var(--sub);opacity:.75}
+.workspace-rename{flex:1;min-width:0;border:2px solid var(--accent);border-radius:var(--radius-s);padding:2px 6px;background:#fff}
