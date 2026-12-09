@@ -39,6 +39,8 @@
 <div id="app">
   <header id="topbar">
     <div class="brand">로봇뚝딱</div>
+    <button class="btn drawer-btn" id="drawer-left-btn" type="button" title="부품·도구 패널 열기">부품</button>
+    <button class="btn drawer-btn" id="drawer-right-btn" type="button" title="설정 패널 열기">설정</button>
     <nav id="modes" role="tablist" aria-label="모드"></nav>
     <div class="top-group" id="top-left"></div>
     <div class="spacer"></div>
@@ -56,9 +58,36 @@
     <div id="bottom-panels"></div>
     <div id="hint"></div>
   </footer>
+  <div id="drawer-back"></div>
   <div id="toasts" aria-live="polite"></div>
   <div id="modal-root"></div>
 </div>
+<script>
+/* 휴대폰에서 좌우 패널을 서랍처럼 여닫는다 (데스크톱에서는 버튼이 보이지 않는다) */
+(function () {
+  var app = document.getElementById('app');
+  var back = document.getElementById('drawer-back');
+  function close() { app.classList.remove('panel-left', 'panel-right'); }
+  function toggle(side) {
+    var on = app.classList.contains('panel-' + side);
+    close();
+    if (!on) app.classList.add('panel-' + side);
+  }
+  document.getElementById('drawer-left-btn').addEventListener('click', function () { toggle('left'); });
+  document.getElementById('drawer-right-btn').addEventListener('click', function () { toggle('right'); });
+  [['left', '부품 패널 닫기'], ['right', '설정 패널 닫기']].forEach(function (pair) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'drawer-close';
+    btn.textContent = '✕';
+    btn.setAttribute('aria-label', pair[1]);
+    btn.addEventListener('click', close);
+    document.getElementById(pair[0]).appendChild(btn);
+  });
+  back.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>
