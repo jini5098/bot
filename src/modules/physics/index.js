@@ -15,7 +15,7 @@ const OB_DEFAULTS = {
 };
 
 export async function init(app) {
-  const { store, ui, bus, runtime, viewport, ops } = app;
+  const { store, ui, bus, runtime, viewport, ops, keys } = app;
   const h = ui.h;
 
   // ---- 엔진과 세계에 묻기 ----
@@ -212,8 +212,63 @@ export async function init(app) {
   }
   bus.on('project:changed', (e) => { if (e.kinds.includes('world')) refresh(); });
   for (const e of ['selection:changed', 'run:start', 'run:stop']) bus.on(e, refresh);
-  bus.on('run:stop', () => ui.setHint(app.MODES.find((m) => m.id === ui.mode)?.hint || ''));
+  bus.on('run:stop', () => {
+    keys?.clearVirtual?.();
+    ui.setHint(app.MODES.find((m) => m.id === ui.mode)?.hint || '');
+  });
   refresh();
+
+  // ---- 모바일/터치 조종 패드 (직접 운전 · keyPressed 블록/코드 실행 시) ----
+  const padToggle = h('button', { class: 'btn small touch-pad-toggle', type: 'button', hidden: true, title: '화면 방향키 패드 열기/닫기' }, '🎮 조종');
+  const padWrap = h('div', { class: 'touch-pad', hidden: true, role: 'group', 'aria-label': '로봇 조종 패드' });
+  const makePadBtn = (label, code, cls = '') => {
+    const b = h('button', { type: 'button', class: `touch-pad-btn ${cls}`.trim(), 'data-code': code }, label);
+    const down = (e) => { e.preventDefault(); b.classList.add('on'); keys?.setVirtual?.(code, true); };
+    const up = (e) => { e.preventDefault(); b.classList.remove('on'); keys?.setVirtual?.(code, false); };
+    b.addEventListener('pointerdown', down);
+    b.addEventListener('pointerup', up);
+    b.addEventListener('pointercancel', up);
+    b.addEventListener('pointerleave', up);
+    return b;
+  };
+  const dpad = h('div', { class: 'touch-dpad' },
+    h('span', { class: 'touch-pad-sp' }),
+    makePadBtn('▲', 'ArrowUp', 'up'),
+    h('span', { class: 'touch-pad-sp' }),
+    makePadBtn('◀', 'ArrowLeft', 'left'),
+    makePadBtn('▼', 'ArrowDown', 'down'),
+    makePadBtn('▶', 'ArrowRight', 'right'),
+  );
+  const spaceBtn = makePadBtn('SPACE', 'Space', 'space');
+  padWrap.append(dpad, spaceBtn);
+  ui.viewportLayer().append(padToggle, padWrap);
+
+  let padOpen = false;
+  function syncPad(autoOpen = false) {
+    const running = runtime.state !== 'stopped';
+    padToggle.hidden = !running;
+    if (!running) {
+      padOpen = false;
+      padWrap.hidden = true;
+      padToggle.classList.remove('on');
+      return;
+    }
+    if (autoOpen) padOpen = true;
+    padWrap.hidden = !padOpen;
+    padToggle.classList.toggle('on', padOpen);
+    padToggle.textContent = padOpen ? '✕ 패드' : '🎮 조종';
+  }
+  padToggle.addEventListener('click', () => {
+    padOpen = !padOpen;
+    syncPad(false);
+  });
+  bus.on('run:start', (e) => {
+    const codeText = store.project.code?.text || '';
+    const usesKeys = /keyPressed\s*\(/i.test(codeText);
+    const isNarrowOrTouch = window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth <= 860;
+    syncPad(!!(e?.direct || (usesKeys && isNarrowOrTouch)));
+  });
+  bus.on('run:stop', () => syncPad(false));
 
   // ---- 장애물 설정(인스펙터) ----
   ui.registerInspector('obstacle', (el, ids) => {

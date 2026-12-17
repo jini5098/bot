@@ -122,12 +122,28 @@ body.running #left,body.running #right{opacity:.55;pointer-events:none}
   #topbar .tab{padding:4px 7px;font-size:12px}
   #topbar .brand{font-size:15px;padding:0 7px}
   #topbar{min-width:0}
+  #bottom{min-width:0;max-width:100vw;overflow-x:hidden}
   #modes{flex-wrap:wrap;min-width:0;row-gap:2px}
   .top-group{min-width:0;flex-wrap:wrap}
   /* 작업장 위쪽 막대(보기·앞·옆…)와 만드는 순서 막대는 화면 안에서 가로 스크롤 */
   .workspace-bar{max-width:calc(100vw - 20px);overflow-x:auto;overflow-y:hidden}
   #viewport-ui .workspace-tools{top:10px;left:10px}
   #viewport-ui .workspace-views{top:58px;right:10px;left:auto}
-  .saving-steps{max-width:calc(100vw - 16px);overflow-x:auto;overflow-y:hidden;justify-content:flex-start}
+  .saving-steps{left:8px;right:8px;transform:none;max-width:none;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+  .saving-step{padding:2px 6px;font-size:12px}
+}
+/* 터치 조종 패드 */
+.touch-pad-toggle{position:absolute;right:12px;bottom:58px;z-index:4;box-shadow:var(--shadow)}
+.touch-pad{position:absolute;left:12px;bottom:58px;z-index:4;display:flex;align-items:flex-end;gap:10px;user-select:none;-webkit-user-select:none;touch-action:none}
+.touch-pad[hidden],.touch-pad-toggle[hidden]{display:none}
+.touch-dpad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:5px;padding:8px;background:rgba(255,253,248,.92);border:2px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.touch-pad-btn{appearance:none;border:2px solid var(--line);background:var(--paper);border-radius:11px;font-weight:800;font-size:16px;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-s);touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-pad-btn:active,.touch-pad-btn.on{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(1px);box-shadow:none}
+.touch-pad-btn.space{height:46px;padding:0 14px;font-size:12px;letter-spacing:.4px;background:rgba(255,253,248,.94);box-shadow:var(--shadow)}
+.touch-pad-sp{pointer-events:none}
+@media (max-width: 860px){
+  .touch-pad-toggle{right:10px;bottom:54px}
+  .touch-pad{left:10px;bottom:54px;gap:8px}
+  .touch-dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:4px;padding:6px}
 }
 
